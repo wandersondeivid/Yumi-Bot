@@ -51,6 +51,18 @@ let iniciando = false
 let reconexaoAgendada = false
 let eventosIniciados = false
 
+// ==========================================
+// FILTRO DE MENSAGENS ANTIGAS
+// ==========================================
+
+// Horário em que esta execução da YUMI começou.
+const INICIO_EXECUCAO = Math.floor(Date.now() / 1000)
+
+function mensagemRecente(mensagem) {
+  const timestamp = Number(mensagem?.messageTimestamp || 0)
+  return timestamp >= INICIO_EXECUCAO
+}
+
 const estatisticas = {
   recebidas: 0,
   enviadas: 0,
@@ -159,6 +171,9 @@ function monitorarRecebidas(sock) {
 
     for (const mensagem of messages) {
       if (!mensagem.message || mensagem.key.fromMe) continue
+
+      // Ignora mensagens anteriores ao início do bot.
+      if (!mensagemRecente(mensagem)) continue
 
       estatisticas.recebidas++
 
@@ -441,4 +456,4 @@ process.on('unhandledRejection', erro => {
 
 iniciarVisual()
 iniciarYumi()
-
+  
