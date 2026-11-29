@@ -1,3 +1,4 @@
+
 'use strict'
 
 const processarMensagem = require('./mensagens')
@@ -7,12 +8,29 @@ const carregador = require('./carregador')
 let comandos = carregador()
 let ultimaRecarga = Date.now()
 
+// ==========================================
+// FILTRO DE MENSAGENS ANTIGAS
+// ==========================================
+
+// Horário em que esta execução da YUMI começou.
+const INICIO_EXECUCAO = Math.floor(Date.now() / 1000)
+
+function mensagemRecente(mensagem) {
+  const timestamp = Number(mensagem?.messageTimestamp || 0)
+  return timestamp >= INICIO_EXECUCAO
+}
+
 function iniciarEventos(sock) {
   // 📩 MENSAGENS
   sock.ev.on('messages.upsert', async ({ messages, type }) => {
     if (type !== 'notify') return
 
     for (const mensagem of messages) {
+
+      // Ignora mensagens antigas sincronizadas.
+      if (!mensagem.message || mensagem.key.fromMe) continue
+      if (!mensagemRecente(mensagem)) continue
+
       try {
         await processarMensagem(sock, mensagem, comandos)
       } catch (erro) {
