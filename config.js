@@ -5,7 +5,7 @@ const configuracoes = {
   VERSAO: '1.0.0',
 
   NOME_DO_DONO: 'WSZIN',
-  NUMERO_DO_DONO: '559999999999',
+  NUMERO_DO_DONO: '5584991704280',
 
   PREFIXO: '?',
 

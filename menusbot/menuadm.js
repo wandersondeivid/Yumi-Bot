@@ -3,47 +3,59 @@
 const config = require('../config')
 
 function menuadm() {
-  const p = config.PREFIXO
+    const p = config.PREFIXO
 
-  return `╭━━━〔 🛡️ MENU ADMIN 〕━━━╮
-┃
-┃  🌸 ${config.NOME_DO_BOT}
-┃  👑 ÁREA DOS ADMINISTRADORES
-┃
-┣━━━〔 👥 MEMBROS 〕━━━
-┃
-┃🌸⃤${p}promover
-┃🌸⃤${p}rebaixar
-┃🌸⃤${p}
-┃
-┣━━━〔 ⚙️ GERENCIAR GRUPO 〕━━━
-┃
-┃🌸⃤${p}
-┃🌸⃤${p}
-┃🌸⃤${p}
-┃
-┣━━━〔 🔒 PROTEÇÃO 〕━━━
-┃
-┃🌸⃤${p}
-┃🌸⃤${p}
-┃🌸⃤${p}
-┃
-┣━━━〔 💬 MODERAÇÃO 〕━━━
-┃
-┃🌸⃤${p}
-┃🌸⃤${p}
-┃🌸⃤${p}
-┃
-┣━━━〔 🎉 CONFIGURAÇÕES 〕━━━
-┃
-┃🌸⃤${p}
-┃🌸⃤${p}
-┃🌸⃤${p}
-┃
-╰━━━━━━━━━━━━━━━━━━━━╯
+    return `
+╭━━━━━━━━━━━━━━━━━━━━━━━━━━╮
+┃     ✦  Y U M I   B O T  ✦
+┃       ADMINISTRATION
+╰━━━━━━━━━━━━━━━━━━━━━━━━━━╯
 
-🛡️ ${config.NOME_DO_BOT}
-👑 Powered by: ${config.NOME_DO_DONO}`
+      ┏━━━━━━━━━━━━━━━━━━┓
+      ┃  🛡️ CENTRAL ADM  ┃
+      ┗━━━━━━━━━━━━━━━━━━┛
+
+╭─〔 👥 GERENCIAMENTO 〕
+│
+│  ◈ ${p}ban @membro
+│  ◈ ${p}promover @membro
+│  ◈ ${p}rebaixar @membro
+│  ◈ ${p}marcar [mensagem]
+│
+╰──────────────────────────
+
+╭─〔 ⚙️ CONTROLE DO GRUPO 〕
+│
+│  ◈ ${p}fechargp
+│  ◈ ${p}abrirgp
+│  ◈ ${p}linkgp
+│  ◈ ${p}bv
+│
+╰──────────────────────────
+
+╭─〔 🔐 SISTEMA DE PROTEÇÃO 〕
+│
+│  ◈ ${p}antilink on
+│  ◈ ${p}antilink off
+│
+╰──────────────────────────
+
+╭─〔 📜 REGRAS DO GRUPO 〕
+│
+│  ◈ ${p}regras
+│  ◈ ${p}regras definir [texto]
+│  ◈ ${p}regras apagar
+│
+╰──────────────────────────
+
+╭━━━━━━━━━━━━━━━━━━━━━━━━━━╮
+┃  🌸 YUMI BOT • VERSÃO ${config.VERSAO}
+┃  📅 ${config.DATA}
+┃  🕒 ${config.HORA}
+┃
+┃  ✦ POWERED BY: ${config.NOME_DO_DONO}
+╰━━━━━━━━━━━━━━━━━━━━━━━━━━╯
+`
 }
 
 module.exports = menuadm

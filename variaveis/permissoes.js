@@ -20,7 +20,6 @@ module.exports = {
         return numerosEquivalentes(numero, this.DONO)
     },
 
-    // LIDs são resolvidos pelo sistema/donos.js usando o mapeamento do Baileys.
     verificarLid() {
         return false
     },
@@ -33,6 +32,11 @@ module.exports = {
         return this.ADMINISTRADORES.some(
             adm => numerosEquivalentes(adm, numeroLimpo)
         )
+    },
+
+    async verificarVip(sock, mensagem) {
+        const vipSistema = require('../sistema/vip')
+        return vipSistema.ehVip(sock, mensagem)
     },
 
     verificarBloqueado(numero) {
