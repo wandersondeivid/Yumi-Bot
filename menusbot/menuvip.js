@@ -3,44 +3,42 @@
 const config = require('../config')
 
 function menuVip(mensagem, dados = {}) {
-  const p = config.PREFIXO
-  const nome = mensagem.pushName || 'Membro VIP'
+    const nome = mensagem.pushName || 'Membro VIP'
 
-  const modalidade =
-    dados.tipo === 'permanente'
-      ? 'VIP PERMANENTE'
-      : dados.tipo === 'temporario'
-        ? 'VIP TEMPORÁRIO'
-        : 'ACESSO DO DONO'
+    const modalidade =
+        dados.tipo === 'permanente'
+            ? 'VIP PERMANENTE'
+            : dados.tipo === 'temporario'
+                ? 'VIP TEMPORÁRIO'
+                : 'ACESSO DO DONO'
 
-  const validade = dados.validade || 'Sem vencimento'
+    const validade = dados.validade || 'Sem vencimento'
 
-  return `╭━━━〔 💎 MENU VIP 〕━━━╮
+    return `╭━━━〔 💎 ÁREA VIP 〕━━━╮
 ┃
 ┃  🌸 ${config.NOME_DO_BOT}
-┃  👑 ÁREA EXCLUSIVA VIP
+┃  ✨ EXPERIÊNCIA EXCLUSIVA
 ┃
-┣━━━〔 👤 MEMBRO 〕━━━
+┣━━━━━━━━「愛」━━━━━━━━
 ┃
-┃ 🌷 Nome: ${nome}
-┃ 💎 Plano: ${modalidade}
-┃ 📅 Validade: ${validade}
+┃  👤 DADOS DO MEMBRO
 ┃
-┣━━━〔 ✨ ÁREA VIP 〕━━━
+┃  🌷 Nome: ${nome}
+┃  💎 Plano: ${modalidade}
+┃  📅 Validade: ${validade}
 ┃
-┃ 🌸 Seus benefícios exclusivos
-┃ 🌸 Recursos especiais
-┃ 🌸 Novidades da YUMI
+┣━━━━━━━━「愛」━━━━━━━━
 ┃
-┣━━━〔 💖 INFORMAÇÕES 〕━━━
+┃  💖 BENEFÍCIOS VIP
 ┃
-┃ 🌷 Seu acesso está ativo!
-┃ 🌷 Aproveite sua experiência VIP.
+┃  ✦ Acesso aos recursos exclusivos
+┃  ✦ Experiência especial na YUMI
+┃  ✦ Aproveite sua área VIP!
 ┃
 ╰━━━━━━━━━━━━━━━━━━━━╯
 
-👑 Powered by: ${config.NOME_DO_DONO}
-🌸 ${config.NOME_DO_BOT}`
+🌸 ${config.NOME_DO_BOT}
+👑 Powered by: ${config.NOME_DO_DONO}`
 }
 
 module.exports = menuVip

@@ -1,4 +1,3 @@
-
 'use strict'
 
 const menu = require('../menusbot/menuadm')
@@ -9,18 +8,12 @@ async function menuadm(sock, mensagem) {
   const texto = menu()
 
   await sock.sendMessage(mensagem.key.remoteJid, {
-    react: {
-      text: '🛡️',
-      key: mensagem.key
-    }
+    react: { text: '🛡️', key: mensagem.key }
   })
 
-  await enviarMenu(
-    sock,
-    mensagem,
-    texto,
-    midias.IMAGEM_ADM
-  )
+  await enviarMenu(sock, mensagem, texto, midias.IMAGEM_ADM, {
+    menuAtual: 'menuadm'
+  })
 }
 
 menuadm.aliases = ['adm', 'administracao']

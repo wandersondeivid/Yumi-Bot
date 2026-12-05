@@ -7,3 +7,4 @@ banco-de-dados/*.json
 
 # Arquivos baixados pela API
 yumi-api/downloads/
+temp/

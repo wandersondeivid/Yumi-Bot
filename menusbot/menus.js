@@ -3,34 +3,43 @@
 const config = require('../config')
 
 function menus() {
-  const p = config.PREFIXO
-
-  return `╭━━━〔 🌸 ${config.NOME_DO_BOT} 〕━━━╮
+    return `╭━━━〔 📚 CENTRAL DE MENUS 〕━━━╮
 ┃
-┃  📚 MENUS DISPONÍVEIS
+┃  🌸 ${config.NOME_DO_BOT}
+┃  ✨ ESCOLHA UMA CATEGORIA
 ┃
-┣━━━〔 📋 LISTA DE MENUS 〕━━━
+┣━━━━━━━━「愛」━━━━━━━━
 ┃
-┃🌸⃤${p}menu
-┃  └ Menu principal
+┃  🌷 MENUS DISPONÍVEIS
 ┃
-┃🌸⃤${p}menus
-┃  └ Lista de menus
+┃  💬 MENU BÁSICO
+┃  └ Comandos gerais
 ┃
-┃🌸⃤${p}menufig
-┃  └ Menu de figurinhas
+┃  🎧 MENU DE DOWNLOADS
+┃  └ Áudio e mídia
 ┃
-┃🌸⃤${p}menudown
-┃  └ Menu de downloads
+┃  🎨 MENU DE FIGURINHAS
+┃  └ Criação e conversão
 ┃
-┃🌸⃤${p}menubrin
-┃  └ Menu de brincadeiras
+┃  ⚔️ MENU DE JOGOS
+┃  └ RPG e personagem
 ┃
-┃🌸⃤${p}adm
-┃  └ Menu administrativo
+┃  🎮 MENU DE BRINCADEIRAS
+┃  └ Humor e diversão
 ┃
-┃🌸⃤${p}dono
-┃  └ Menu do dono
+┃  🛡️ MENU ADMINISTRATIVO
+┃  └ Gerenciamento do grupo
+┃
+┃  👑 MENU DO DONO
+┃  └ Controle e configurações
+┃
+┃  💎 ÁREA VIP
+┃  └ Informações do acesso VIP
+┃
+┣━━━━━━━━「愛」━━━━━━━━
+┃
+┃  🌸 Navegue pelos menus
+┃     usando a lista interativa.
 ┃
 ╰━━━━━━━━━━━━━━━━━━━━╯
 

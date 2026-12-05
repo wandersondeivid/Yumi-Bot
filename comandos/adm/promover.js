@@ -58,4 +58,3 @@ async function promover(sock, msg, args = []) {
 promover.permissao = 'administrador'
 
 module.exports = promover
-

@@ -1,4 +1,3 @@
-
 'use strict'
 
 const menu = require('../menusbot/menudono')
@@ -9,18 +8,12 @@ async function menudono(sock, mensagem) {
   const texto = menu()
 
   await sock.sendMessage(mensagem.key.remoteJid, {
-    react: {
-      text: '👑',
-      key: mensagem.key
-    }
+    react: { text: '👑', key: mensagem.key }
   })
 
-  await enviarMenu(
-    sock,
-    mensagem,
-    texto,
-    midias.IMAGEM_DONO
-  )
+  await enviarMenu(sock, mensagem, texto, midias.IMAGEM_DONO, {
+    menuAtual: 'menudono'
+  })
 }
 
 menudono.aliases = ['dono', 'menudodono']

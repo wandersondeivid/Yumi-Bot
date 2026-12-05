@@ -3,21 +3,30 @@
 const config = require('../config')
 
 function brincadeiras() {
-  const p = config.PREFIXO
+    const p = config.PREFIXO
 
-  return `╭━━━〔 🎮 BRINCADEIRAS 〕━━━╮
+    return `╭━━━〔 🎮 BRINCADEIRAS 〕━━━╮
 ┃
-┃  🌸 MENU DE DIVERSÃO
+┃  🌸 ${config.NOME_DO_BOT}
+┃  ✨ DIVERSÃO SEM LIMITES
 ┃
-┣━━━〔 😂 HUMOR 〕━━━
+┣━━━━━━━━「愛」━━━━━━━━
 ┃
-┃🌸⃤${p}piadas
-┃  └ Receba uma piada
+┃  😂 MOMENTO DE HUMOR
 ┃
-┣━━━〔 🎲 JOGOS 〕━━━
+┃  🌷 ${p}piadas
 ┃
-┃🌸⃤${p}dado
-┃  └ Role um dado
+┃  └ Receba uma piada para
+┃     alegrar o seu dia!
+┃
+┣━━━━━━━━「愛」━━━━━━━━
+┃
+┃  🎲 JOGO DE SORTE
+┃
+┃  🎯 ${p}dado
+┃
+┃  └ Role um dado e descubra
+┃     qual número vai sair!
 ┃
 ╰━━━━━━━━━━━━━━━━━━━━╯
 

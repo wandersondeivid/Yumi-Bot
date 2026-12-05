@@ -38,19 +38,13 @@ async function menuvip(sock, mensagem) {
       : []
 
     await sock.sendMessage(jid, {
-      react: {
-        text: '💎',
-        key: mensagem.key
-      }
+      react: { text: '💎', key: mensagem.key }
     })
 
-    await enviarMenu(
-      sock,
-      mensagem,
-      texto,
-      midias.IMAGEM_MENU,
-      { mentions }
-    )
+    await enviarMenu(sock, mensagem, texto, midias.IMAGEM_MENU, {
+      mentions,
+      menuAtual: 'menuvip'
+    })
 
   } catch (erro) {
     console.error('[MENU VIP] Erro:', erro)

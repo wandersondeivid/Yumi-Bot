@@ -3,59 +3,61 @@
 const config = require('../config')
 
 function menudono() {
-  const p = config.PREFIXO
+    const p = config.PREFIXO
 
-  return `╭━━━〔 👑 MENU DO DONO 〕━━━╮
+    return `╭━━━〔 👑 MENU DO DONO 〕━━━╮
 ┃
 ┃  🌸 ${config.NOME_DO_BOT}
-┃  💎 PAINEL EXCLUSIVO DO DONO
+┃  💎 PAINEL EXCLUSIVO DO PROPRIETÁRIO
 ┃
-┣━━━〔 🤖 CONTROLE DO BOT 〕━━━
+┣━━━━━━━━「愛」━━━━━━━━
 ┃
-┃🌸⃤${p}ativar
-┃🌸⃤${p}desativar
-┃🌸⃤${p}reiniciar
+┃  🤖 CONTROLE DO BOT
 ┃
-┣━━━〔 👑 GERENCIAR DONOS 〕━━━
+┃  ✦ ${p}ativar
+┃  ✦ ${p}desativar
+┃  ✦ ${p}desligar
+┃  ✦ ${p}reiniciar
 ┃
-┃🌸⃤${p}adddono (número)
-┃🌸⃤${p}tirardono (número)
-┃🌸⃤${p}listdonos
+┣━━━━━━━━「愛」━━━━━━━━
 ┃
-┣━━━〔 👥 GERENCIAR USUÁRIOS 〕━━━
+┃  👑 GERENCIAMENTO DE DONOS
 ┃
-┃🌸⃤${p}addadm
-┃🌸⃤${p}deladm
-┃🌸⃤${p}listadm
+┃  ✦ ${p}adddono
+┃  ✦ ${p}tirardono
+┃  ✦ ${p}listdonos
 ┃
-┣━━━〔 💬 GERENCIAR GRUPOS 〕━━━
+┣━━━━━━━━「愛」━━━━━━━━
 ┃
-┃🌸⃤${p}listagrupos
-┃🌸⃤${p}entrar
-┃🌸⃤${p}sair
+┃  💎 GERENCIAMENTO VIP
 ┃
-┣━━━〔 ⚙️ CONFIGURAÇÕES 〕━━━
+┃  ✦ ${p}addvip
+┃  ✦ ${p}delvip
+┃  ✦ ${p}infovip
+┃  ✦ ${p}listavip
+┃  ✦ ${p}renovarvip
 ┃
-┃🌸⃤${p}setprefix (novo)
-┃🌸⃤${p}setnome (novo)
-┃🌸⃤${p}setdono (número)
+┣━━━━━━━━「愛」━━━━━━━━
 ┃
-┣━━━〔 📦 SISTEMA 〕━━━
+┃  ⚙️ CONFIGURAÇÕES
 ┃
-┃🌸⃤${p}plugins
-┃🌸⃤${p}reload
-┃🌸⃤${p}backup
+┃  ✦ ${p}setnome
+┃  ✦ ${p}setprefix
+┃  ✦ ${p}prefixos
 ┃
-┣━━━〔 📊 INFORMAÇÕES 〕━━━
+┣━━━━━━━━「愛」━━━━━━━━
 ┃
-┃🌸⃤${p}infobot
-┃🌸⃤${p}ping
-┃🌸⃤${p}sobre
+┃  📊 SISTEMA E GRUPOS
+┃
+┃  ✦ ${p}broadcast
+┃  ✦ ${p}painelgrupos
+┃  ✦ ${p}take
+┃  ✦ ${p}rgtake
 ┃
 ╰━━━━━━━━━━━━━━━━━━━━╯
 
-👑 Powered by: ${config.NOME_DO_DONO}
-🌸 ${config.NOME_DO_BOT}`
+🌸 ${config.NOME_DO_BOT}
+👑 Powered by: ${config.NOME_DO_DONO}`
 }
 
 module.exports = menudono

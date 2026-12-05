@@ -1,25 +1,18 @@
-
 'use strict'
 
 const menu = require('../menusbot/menufig')
-const midias = require('../variaveis/midias')
 const enviarMenu = require('../sistema/enviarMenu')
 
 async function menufig(sock, mensagem) {
   const texto = menu()
 
   await sock.sendMessage(mensagem.key.remoteJid, {
-    react: {
-      text: '🎨',
-      key: mensagem.key
-    }
+    react: { text: '🎨', key: mensagem.key }
   })
 
-  await enviarMenu(
-    sock,
-    mensagem,
-    texto
-  )
+  await enviarMenu(sock, mensagem, texto, undefined, {
+    menuAtual: 'menufig'
+  })
 }
 
 menufig.aliases = ['figurinhas', 'menudefigurinhas']

@@ -1,7 +1,6 @@
 'use strict'
 
 const processarMensagem = require('./mensagens')
-const boasVindas = require('./boasVindas')
 const carregador = require('./carregador')
 
 let comandos = carregador()
@@ -183,22 +182,6 @@ function iniciarEventos(sock) {
                     erro
                 )
             }
-        }
-    })
-
-    // ======================================
-    // 👋 BOAS-VINDAS
-    // ======================================
-
-    sock.ev.on('group-participants.update', async atualizacao => {
-        try {
-            await boasVindas(sock, atualizacao)
-
-        } catch (erro) {
-            console.error(
-                '[EVENTOS] Erro no boas-vindas:',
-                erro
-            )
         }
     })
 

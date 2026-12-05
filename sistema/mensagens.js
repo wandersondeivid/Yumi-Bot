@@ -1,11 +1,11 @@
 'use strict'
 
-const config = require('../config')
 const permissoes = require('../variaveis/permissoes')
 const mensagens = require('../variaveis/mensagens')
 const { ehDono: ehProprietario } = require('./donos')
 const antiLink = require('./antilink')
 const gruposCancelados = require('./gruposCancelados')
+const multiprefixos = require('./multiprefixos')
 
 async function verificarAdministrador(sock, jid, identificadores) {
     if (!jid.endsWith('@g.us')) return false
@@ -39,6 +39,11 @@ async function processarMensagem(sock, mensagem, comandos) {
 
         const jid = mensagem.key.remoteJid
         if (!jid) return
+
+        if (
+            jid.endsWith('@g.us') &&
+            gruposCancelados.estaCancelado(jid)
+        ) return
 
         const identificadores = [
             mensagem.key.participantAlt,
@@ -95,7 +100,6 @@ async function processarMensagem(sock, mensagem, comandos) {
 
         if (!texto) return
 
-        // Proteção automática contra links
         const linkBloqueado = await antiLink.verificarMensagem(
             sock,
             mensagem,
@@ -104,30 +108,18 @@ async function processarMensagem(sock, mensagem, comandos) {
 
         if (linkBloqueado) return
 
-        const prefixo = config.PREFIXO
+        const prefixos = multiprefixos.obterPrefixos()
+        const prefixoUsado = prefixos.find(
+            prefixo => texto.startsWith(prefixo)
+        )
 
-        if (!texto.startsWith(prefixo)) return
+        if (!prefixoUsado) return
 
-        const partes = texto.slice(prefixo.length).trim().split(/\s+/)
+        const partes = texto.slice(prefixoUsado.length).trim().split(/\s+/)
         const nomeComando = (partes.shift() || '').toLowerCase()
         const args = partes
 
         if (!nomeComando) return
-
-        // Bloqueio de comandos em grupos cancelados
-        if (
-            jid.endsWith('@g.us') &&
-            gruposCancelados.estaCancelado(jid) &&
-            !ehDono
-        ) {
-            const ehAdmin = await verificarAdministrador(
-                sock,
-                jid,
-                identificadores
-            )
-
-            if (!ehAdmin) return
-        }
 
         if (!comandos.has(nomeComando)) {
             return sock.sendMessage(jid, {

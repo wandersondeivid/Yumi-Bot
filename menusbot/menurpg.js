@@ -3,36 +3,21 @@
 const config = require('../config')
 
 function menurpg() {
-  const p = config.PREFIXO
+    const p = config.PREFIXO
 
-  return `╭━━━〔 ⚔️ RPG YUMI 〕━━━╮
+    return `╭━━━〔 ⚔️ MUNDO RPG 〕━━━╮
 ┃
-┃  🌸 MODO RPG
-┃  🏰 AVENTURE-SE EM UM NOVO MUNDO
+┃  🌸 ${config.NOME_DO_BOT}
+┃  🏰 SUA JORNADA COMEÇA AQUI
 ┃
-┣━━━〔 🧙 PERSONAGEM 〕━━━
+┣━━━━━━━━「愛」━━━━━━━━
 ┃
-┃  Em breve...
+┃  🧙 PERSONAGEM
 ┃
-┣━━━〔 ⚔️ COMBATE 〕━━━
+┃  ⚔️ ${p}criarpersonagem
 ┃
-┃  Em breve...
-┃
-┣━━━〔 🎒 INVENTÁRIO 〕━━━
-┃
-┃  Em breve...
-┃
-┣━━━〔 💰 ECONOMIA 〕━━━
-┃
-┃  Em breve...
-┃
-┣━━━〔 🐉 AVENTURAS 〕━━━
-┃
-┃  Em breve...
-┃
-┣━━━〔 🏆 RANKING 〕━━━
-┃
-┃  Em breve...
+┃  └ Crie seu próprio personagem
+┃     e comece sua aventura!
 ┃
 ╰━━━━━━━━━━━━━━━━━━━━╯
 
